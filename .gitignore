@@ -1,0 +1,12 @@
+# Compiled binaries
+*.exe
+*.o
+*.elf
+*.bin
+*.hex
+
+# Build directory
+build/
+
+# VS Code local settings
+.vscode/
