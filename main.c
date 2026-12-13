@@ -1,15 +1,16 @@
 #include <stdio.h>
+#include "fault_manager.h"
 #include "sensor_manager.h"
 
 int main(void)
 {
     Sensor sensors[]={
-        {1, -40.0f, SENSOR_INVALID},
-    {2, 60.0f, SENSOR_INVALID},
-    {3, 80.0f, SENSOR_INVALID},
-    {4, 125.0f, SENSOR_INVALID}
+        {1, 25.0f, SENSOR_INVALID},
+    {2, 25.0f, SENSOR_INVALID},
+    {3, 25.0f, SENSOR_INVALID},
+    {4, 25.0f, SENSOR_INVALID}
     };
-
+    
     /*float test_temperatures[]=
     {   -50.0f,
          25.0f,
@@ -20,6 +21,9 @@ int main(void)
     int count= sizeof(sensors)/sizeof(sensors[0]);
     printf("Industrial controller started\n");
     sensor_manager_update(sensors,count);
+    int faulty_sensor_id = -1;
+    ControllerState state= fault_management_evaluate(sensors,count,&faulty_sensor_id);
+    
     for(int i=0;i<count;i++)
     {
 
@@ -47,6 +51,16 @@ int main(void)
     default:
         break;
     }
+ 
+}
+if(state==CONTROLLER_FAULT)
+ {
+    printf("CONTROLLER FAULT DETECTED\n");
+    printf("SAFE SHUTDOWN REQUESTED\n");
+    printf("FAULTY SENSOR ID=%d",faulty_sensor_id);
+ }
+else{
+    printf("NORMAL OPERATION");
 }
 
     return 0;
