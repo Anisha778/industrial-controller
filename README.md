@@ -66,6 +66,35 @@ The project focuses on sensor monitoring, fault detection, controller state mana
 4. Multi-cycle simulation.
 5. Successful and failed recovery tests.
 
+
+
+4. Finite State Machine
+
+Implemented a finite state machine (FSM) to manage
+industrial controller state transitions.
+
+### Controller States
+- CONTROLLER_RUNNING
+- CONTROLLER_FAULT
+
+### Controller Events
+- EVENT_NONE
+- EVENT_FAULT_DETECTED
+- EVENT_RECOVERY_REQUESTED
+
+### State Transition Rules
+- RUNNING + FAULT_DETECTED → FAULT
+- FAULT + NONE → FAULT
+- FAULT + RECOVERY_REQUESTED → RUNNING,
+  only after successful sensor validation.
+
+### Testing
+- Verified fault detection.
+- Verified latched fault behaviour.
+- Verified successful recovery.
+- Verified rejection of recovery when a
+  critical sensor remains active.
+
 ## 4. Project Structure
 
 ```text

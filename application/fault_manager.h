@@ -9,6 +9,12 @@ typedef enum
     CONTROLLER_FAULT// requests safe shutdown
 }ControllerState;
 
-ControllerState fault_management_evaluate(Sensor sensors[],int count, int *faulty_sensor_id);
+typedef enum{
+    EVENT_NONE,
+    EVENT_FAULT_DETECTED,
+    EVENT_RECOVERY_REQUESTED
+}ControllerEvent;
 
+ControllerState fault_management_evaluate(Sensor sensors[],int count, int *faulty_sensor_id);
+ControllerState controller_state_update(ControllerState current_state, ControllerEvent event);
 #endif

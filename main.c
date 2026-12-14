@@ -21,11 +21,14 @@ int main(void)
     int cycle = 1;
 
     printf("Industrial controller started\n");
-
+    ControllerState detected_state;
+    ControllerEvent event= EVENT_NONE;
+    
+    
     while (cycle <= 3)
     {
         printf("\n--- Cycle %d ---\n", cycle);
-
+        event = EVENT_NONE;
         // Simulate sensor 3 temperature
         if (cycle == 1)
         {
@@ -42,11 +45,18 @@ int main(void)
         // Evaluate faults only when controller is RUNNING
         if (state == CONTROLLER_RUNNING)
         {
-            state = fault_management_evaluate(
+            detected_state= fault_management_evaluate(
                 sensors,
                 count,
                 &faulty_sensor_id
             );
+    if(detected_state==CONTROLLER_FAULT)
+    {
+        event= EVENT_FAULT_DETECTED;
+    }
+    state= controller_state_update(state,event);
+
+            
         }
 
         // Simulate explicit recovery request in cycle 3
@@ -58,14 +68,21 @@ int main(void)
         {
             recovery_request = 0;
         }
-
+        ControllerState recovery_result;
+        
         // Attempt fault recovery
-        state = fault_management_recover(
+        recovery_result = fault_management_recover(
             sensors,
             count,
             state,
             recovery_request
         );
+        event=EVENT_NONE;
+        if(state==CONTROLLER_FAULT && recovery_request==1 && recovery_result==CONTROLLER_RUNNING)
+        {
+            event= EVENT_RECOVERY_REQUESTED;
+        }
+        state = controller_state_update(state, event);
 
         // Print sensor details
         for (int i = 0; i < count; i++)

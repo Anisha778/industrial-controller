@@ -1,7 +1,7 @@
 #include "fault_manager.h"
 
 
-
+//fault_recovery
 ControllerState fault_management_recover(
     Sensor sensors[],
     int count,
@@ -29,8 +29,8 @@ for(int i=0;i<count;i++)
 }
 return CONTROLLER_RUNNING;
 }
-    
-   ControllerState fault_management_evaluate(
+//fault evaluation 
+ControllerState fault_management_evaluate(
     Sensor sensors[],
     int count,
     int *faulty_sensor_id
@@ -50,4 +50,47 @@ for(int i=0;i<count;i++)
     
 }
 return CONTROLLER_RUNNING;
+}
+//FSM for getting next state of controller
+ControllerState controller_state_update(ControllerState current_state, ControllerEvent event)
+{
+    switch(current_state)
+    {
+    case CONTROLLER_RUNNING: switch(event)
+         {
+           case EVENT_NONE: 
+                return CONTROLLER_RUNNING;
+            
+           case EVENT_FAULT_DETECTED: 
+                return CONTROLLER_FAULT;
+                
+           case EVENT_RECOVERY_REQUESTED: 
+                return CONTROLLER_RUNNING;
+                
+            default:
+                 return CONTROLLER_FAULT;
+                
+         } 
+         
+    
+    case CONTROLLER_FAULT: switch (event)
+    {
+    case EVENT_NONE:
+        return CONTROLLER_FAULT;
+        
+    case EVENT_FAULT_DETECTED:
+        return CONTROLLER_FAULT;
+        
+    case EVENT_RECOVERY_REQUESTED:
+        return CONTROLLER_RUNNING;
+        
+    default:
+        return CONTROLLER_FAULT;
+        
+    }
+    
+    default: 
+    return CONTROLLER_FAULT;
+    
+}
 }
