@@ -1,0 +1,8 @@
+Sensor ID: 3
+Sensor Status: SENSOR_CRITICAL
+Event type: EVENT_FAULT_DETECTED
+--------------------
+Sensor ID: 3
+Sensor Status: SENSOR_NORMAL
+Event type: EVENT_RECOVERY_ACCEPTED
+--------------------

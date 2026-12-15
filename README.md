@@ -95,6 +95,26 @@ industrial controller state transitions.
 - Verified rejection of recovery when a
   critical sensor remains active.
 
+### Day 5 – Diagnostic Logging and Python Log Analysis
+
+**Implemented in C:**
+- Created a structured `LogEntry` using a C structure.
+- Implemented file-based diagnostic logging.
+- Recorded fault detection, accepted recovery, and rejected recovery events.
+- Stored diagnostic events in `controller.log`.
+
+**Implemented in Python:**
+- Created `read_log.py` to read controller logs.
+- Implemented line-by-line file processing.
+- Added event filtering for fault detection and recovery outcomes.
+
+**Validation:**
+- Verified successful fault detection logging.
+- Verified recovery rejection when a sensor remains critical.
+- Verified recovery acceptance when all sensors return to healthy states.
+
+**Learning outcome:** Integrated a C-based simulated controller with a Python diagnostic log analyser.
+
 ## 4. Project Structure
 
 ```text

@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include "fault_manager.h"
 #include "sensor_manager.h"
+#include "logger.h"
 
 int main(void)
 {
@@ -36,7 +37,7 @@ int main(void)
         }
         else
         {
-            sensors[2].value = 90.0f;
+            sensors[2].value = 25.0f;
         }
 
         // Update sensor statuses
@@ -53,6 +54,18 @@ int main(void)
     if(detected_state==CONTROLLER_FAULT)
     {
         event= EVENT_FAULT_DETECTED;
+        LogEntry log_entry;
+for(int i=0;i<count;i++)
+{
+    if(sensors[i].sensor_id == faulty_sensor_id)
+    {
+        log_entry.sensor_id = faulty_sensor_id;
+        log_entry.sensor_status = sensors[i].status;
+        log_entry.event_type = EVENT_FAULT_DETECTED;
+        logger_record(log_entry);
+        break;
+    }
+}
     }
     state= controller_state_update(state,event);
 
@@ -77,6 +90,32 @@ int main(void)
             state,
             recovery_request
         );
+        if (state == CONTROLLER_FAULT && recovery_request == 1)
+{
+    LogEntry log_entry;// Create LogEntry
+    for(int i=0;i<count;i++)
+    {
+        if(sensors[i].sensor_id == faulty_sensor_id)
+        {
+            log_entry.sensor_id=sensors[i].sensor_id;
+            log_entry.sensor_status = sensors[i].status;
+       
+        
+        if (recovery_result == CONTROLLER_RUNNING)
+        {
+            log_entry.event_type = EVENT_RECOVERY_ACCEPTED;
+        }
+        else
+        {
+            log_entry.event_type = EVENT_RECOVERY_REJECTED;
+        }
+        logger_record(log_entry);
+        break;// Record faulty sensor ID and current status
+    // Decide accepted or rejected event
+    // Call logger_record()
+    }
+}
+}
         event=EVENT_NONE;
         if(state==CONTROLLER_FAULT && recovery_request==1 && recovery_result==CONTROLLER_RUNNING)
         {

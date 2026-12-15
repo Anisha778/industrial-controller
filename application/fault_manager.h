@@ -12,7 +12,9 @@ typedef enum
 typedef enum{
     EVENT_NONE,
     EVENT_FAULT_DETECTED,
-    EVENT_RECOVERY_REQUESTED
+    EVENT_RECOVERY_REQUESTED,
+    EVENT_RECOVERY_ACCEPTED,
+    EVENT_RECOVERY_REJECTED
 }ControllerEvent;
 
 ControllerState fault_management_evaluate(Sensor sensors[],int count, int *faulty_sensor_id);
